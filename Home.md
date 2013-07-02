@@ -1,6 +1,6 @@
 ## Requirements
 
-LORG requires a recent PHP installation (5.3 or greater) within an UNIX-like system (Linux, xBSD, etc).
+LORG requires a recent PHP installation (5.3 or greater) within an UNIX-like system (Linux, xBSD).
 
 ## Getting started
 
@@ -19,11 +19,11 @@ Since this will probably not meet your requirements, LORG is highly cusomizable.
 
 The input logfile format can be defined with the parameter `-i`. Currently supported formats are shown below:
 
-`common`:  NCSA Common Log Format (CLF) (`%h %l %u %t \"%r\" %>s %b`))
-`combined`: common + referer + user agent (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
-`vhost`: combined + canonical server name (`%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
-`logio`: comined + mod_logio bytes-sent/recv (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\ %I %O"`)
-`cookie`: combined + contents of cookie (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" \"%{Cookie}i\"`)
+* `common`:  NCSA Common Log Format (CLF) (`%h %l %u %t \"%r\" %>s %b`))
+* `combined`: common + referer + user agent (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
+* `vhost`: combined + canonical server name (`%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
+* `logio`: comined + mod_logio bytes-sent/recv (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\ %I %O"`)
+* `cookie`: combined + contents of cookie (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" \"%{Cookie}i\"`)
 
 Additional, custom formats can be easily defined in Apache [mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html) syntax in `$allowed_input_types` in the code.
 
@@ -35,10 +35,10 @@ If no input logfile format is given, LORG will try to 'guess' the format by matc
 
 The output format for reports can be defined with the parameter `-o`. Currently supported formats are shown below:
 
-`html`: HTML-file, report is realized as HTML table (with additional information, if (summerization)[#summerization] is enabled)
-`json`: JSON-file, can be read by the SIMILE exhibit widget, if saved as `simile/exhibit/*/results.xml` (see simile/README.TXT)
-`xml`: XML-file, can be read by the SIMILE timeline widget, if saved as `simile/timeline/results.xml` (see simile/README.TXT)
-`csv`: CSV file, sparated by `;` with `"` as text delimiter; can be process by spreadsheet programm like Gnumeric or LibreOffice Calc 
+* `html`: HTML-file, report is realized as HTML table (with additional information, if (summerization)[#summerization] is enabled)
+* `json`: JSON-file, can be read by the SIMILE exhibit widget, if saved as `simile/exhibit/*/results.xml` (see simile/README.TXT)
+* `xml`: XML-file, can be read by the SIMILE timeline widget, if saved as `simile/timeline/results.xml` (see simile/README.TXT)
+* `csv`: CSV file, sparated by `;` with `"` as text delimiter; can be process by spreadsheet programm like Gnumeric or LibreOffice Calc 
 
 If no output format is given, `html` will be used.
 
