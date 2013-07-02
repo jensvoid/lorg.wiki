@@ -1,17 +1,19 @@
-# Requirements #
+## Requirements
 
-LORG requires a recent PHP installation (5.3 or greater) within an UNIX-like system (Linux, *BSD, ...).
+LORG requires a recent PHP installation (5.3 or greater) within an UNIX-like system (Linux, xBSD, etc).
 
-# Getting started #
+## Getting started
 
 For the most simple usage, and logfile format auto-detection try:
 ```
 ./lorg /path/to/access_log
 ```
-This will probably not meet your needs, ... LORG is highly cusomizable
+Since this will probably not meet your requirements, LORG is highly cusomizable. A good default usage with robust PHPIDS attack detection, quantificationn based on 'bytes-sent' outliers, DNSBL and hostname lookups, geotargeting and url-decoding might be somthing like:
+```
+./lorg -d phpids -b all -q bytes -u -g -h /path/to/access_log
+```
 
-
-# Input formats #
+### Input formats
 
 ```-i allowed input formats: nds_tmp common combined vhost logio cookie```
 
@@ -27,7 +29,7 @@ Additional, custom formats can be easily defined in Apache [mod_log_config](http
 
 If no input logfile format is given, LORG will try to 'guess' the format by matching against corresponding regular expressions.
 
-# Output formats #
+### Output formats
 
 ```-o allowed output formats: html json xml csv```
 
@@ -94,11 +96,11 @@ use case:
 
 ```-u urldecode encoded requests (affects reports only)```
 
-### DNS-lookups ###
+### DNS lookups ###
 
 ```-h try to convert numerical addresses into hostnames```
 
-### DNSBL lookup ###
+### DNSBL lookups ###
 
 ```-b allowed dnsbl types: tor proxy zombie spam dialup all```
 warum nicht tor-api statt dnsbl (weil KISS und server 90% statisch, erstmal low-priority)
