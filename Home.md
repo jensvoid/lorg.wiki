@@ -25,7 +25,7 @@ The input logfile format can be defined with the parameter `-i`. Currently suppo
 * `logio`: comined + mod_logio bytes-sent/recv (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\ %I %O"`)
 * `cookie`: combined + contents of cookie (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" \"%{Cookie}i\"`)
 
-Additional, custom formats can be easily defined in Apache [mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html) syntax in `$allowed_input_types` in the code.
+Additional, custom formats can be easily defined in Apache [mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html) syntax in ($allowed_input_types)[https://github.com/jensvoid/lorg/blob/master/lorg#L31].
 If no input logfile format is given, LORG will try to 'guess' the format by matching against corresponding regular expressions.
 
 ### Output formats
