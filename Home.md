@@ -1,3 +1,76 @@
+#### Getting started ####
+
+You need a UNIX-like system, with a recent PHP installation (5.3 or greater)
+
+The simples
+```
+./lorg /path/to/access_log
+```
+better:
+./lorg -u -h -g
+
+#### Input formats ####
+
+-i allowed input formats: nds_tmp common combined vhost logio cookie
+
+#### Output formats ####
+
+ -o allowed output formats: html map csv json xml sql cef raw
+
+### Detect modes ###
+
+ -d allowed detect modes: regex chars phpids mcshmm dnsbl geoip all
+Currently, the following detection modes are implemented:
+
+  einzelne algorihtmen dokumentieren!
+
+### Attack vectors ###
+
+ -a additional attack vectors: path argnames cookie agent all
+
+### Client identfiers ###
+
+ -c allowed client identfiers: host session user logname all
+
+### Attack quantification ###
+
+ -q allowed quantification types: status bytes replay all
+
+### Threshold ###
+
+ -t threshold level as value from 0 to n (default: 10)
+
+### Verbosity level ###
+
+ -v verbosity level as value from 0 to 3 (default: 1)
+
+### Summerization ###
+
+ -n do not summarize results, output single incidents
+
+### URL-decoding ###
+
+ -u urldecode encoded requests (affects reports only)
+
+### DNS-lookups ###
+
+ -h try to convert numerical addresses into hostnames
+
+### DNSBL lookup ###
+
+ -b allowed dnsbl types: tor proxy zombie spam dialup all
+warum nicht tor-api statt dnsbl (weil KISS und server 90% statisch, erstmal low-priority)
+
+### Geotargeting ###
+
+ -g enable geotargeting (separate files are needed!)
+
+### Tamper test ###
+
+ -p perform a naive tamper detection test on logfile
+
+
+
 ### FAQ
 
 **Q:** _What does LORG stand for?_  
