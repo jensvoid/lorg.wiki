@@ -19,6 +19,7 @@ better:
 
 ### Detect modes ###
 
+## CHARS ##
  -d allowed detect modes: regex chars phpids mcshmm dnsbl geoip all
 Currently, the following detection modes are implemented:
 
