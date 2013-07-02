@@ -1,76 +1,125 @@
-#### Getting started ####
+# Requirements #
 
-You need a UNIX-like system, with a recent PHP installation (5.3 or greater)
+LORG requires a recent PHP installation (5.3 or greater) within an UNIX-like system (Linux, *BSD, ...).
 
-The simples
+# Getting started #
+
+For the most simple usage, and logfile format auto-detection try:
 ```
 ./lorg /path/to/access_log
 ```
-better:
-./lorg -u -h -g
+This will probably not meet your needs, ... LORG is highly cusomizable
 
-#### Input formats ####
 
--i allowed input formats: nds_tmp common combined vhost logio cookie
+# Input formats #
 
-#### Output formats ####
+```-i allowed input formats: nds_tmp common combined vhost logio cookie```
 
- -o allowed output formats: html map csv json xml sql cef raw
+The input logfile format can be defined with the parameter `-i`. Currently supported formats are shown below:
+
+`common`:  NCSA Common Log Format (CLF) (`%h %l %u %t \"%r\" %>s %b`))
+`combined`: common + referer + user agent (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
+`vhost`: combined + canonical server name (`%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
+`logio`: comined + mod_logio bytes-sent/recv (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\ %I %O"`)
+`cookie`: combined + contents of cookie (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" \"%{Cookie}i\"`)
+
+Additional, custom formats can be easily defined in Apache [mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html) syntax in `$allowed_input_types` in the code.
+
+If no input logfile format is given, LORG will try to 'guess' the format by matching against corresponding regular expressions.
+
+# Output formats #
+
+```-o allowed output formats: html json xml csv```
+
+The output format for reports can be defined with the parameter `-o`. Currently supported formats are shown below:
+
+`html`: HTML-file, report is realized as HTML table (with additional information, if (summerization)[#summerization] is enabled)
+`json`: JSON-file, can be read by the SIMILE exhibit widget, if saved as `simile/exhibit/*/results.xml` (see simile/README.TXT)
+`xml`: XML-file, can be read by the SIMILE timeline widget, if saved as `simile/timeline/results.xml` (see simile/README.TXT)
+`csv`: CSV file, sparated by `;` with `"` as text delimiter; can be process by spreadsheet programm like Gnumeric or LibreOffice Calc 
+
+If no output format is given, `html` will be used.
 
 ### Detect modes ###
 
-## CHARS ##
- -d allowed detect modes: regex chars phpids mcshmm dnsbl geoip all
+```-d allowed detect modes: chars phpids mcshmm dnsbl geoip all```
+
 Currently, the following detection modes are implemented:
 
-  einzelne algorihtmen dokumentieren!
+#### CHARS ####
+
+use case:
+
+#### PHPIDS ####
+
+use case:
+
+#### MCSHMM ####
+
+use case:
+
+#### GEOIP ####
+
+use case:
+
+#### DNSBL ####
+
+use case:
 
 ### Attack vectors ###
 
- -a additional attack vectors: path argnames cookie agent all
+```-a additional attack vectors: path argnames cookie agent all```
 
 ### Client identfiers ###
 
- -c allowed client identfiers: host session user logname all
+```-c allowed client identfiers: host session user logname all```
 
 ### Attack quantification ###
 
- -q allowed quantification types: status bytes replay all
+```-q allowed quantification types: status bytes replay all```
 
 ### Threshold ###
 
- -t threshold level as value from 0 to n (default: 10)
+```-t threshold level as value from 0 to n (default: 10)```
 
 ### Verbosity level ###
 
- -v verbosity level as value from 0 to 3 (default: 1)
+```-v verbosity level as value from 0 to 3 (default: 1)```
 
 ### Summerization ###
 
- -n do not summarize results, output single incidents
+```-n do not summarize results, output single incidents```
 
 ### URL-decoding ###
 
- -u urldecode encoded requests (affects reports only)
+```-u urldecode encoded requests (affects reports only)```
 
 ### DNS-lookups ###
 
- -h try to convert numerical addresses into hostnames
+```-h try to convert numerical addresses into hostnames```
 
 ### DNSBL lookup ###
 
- -b allowed dnsbl types: tor proxy zombie spam dialup all
+```-b allowed dnsbl types: tor proxy zombie spam dialup all```
 warum nicht tor-api statt dnsbl (weil KISS und server 90% statisch, erstmal low-priority)
 
 ### Geotargeting ###
 
- -g enable geotargeting (separate files are needed!)
+```-g enable geotargeting (separate files are needed!)```
 
 ### Tamper test ###
 
- -p perform a naive tamper detection test on logfile
+```-p perform a naive tamper detection test on logfile```
 
+After breaking into a computer system, the attacker will likely try to scrub the log files to cover her tracks. However, non-tampered log data is necessary for any post-attack forensics. Therefore a simple anomaly check against the input logfile, which may at least detect rough tamper, can be run using the `-p` parameter. It can identify a ‘loss’ of data within the logfile by searching for overly long time slots with no activity at all. This is done by a one-sided Grubbs’ outlier test on the logfile's inter-request time delays. Keep in mind that outliers can be caused by normal phenomena (temporarily disabled log services, network downtimes, clock changes, no company access at Christmas etc.), which is why this naive ‘completeness test’ is error-prone. Also, it will only detect large-scale truncations within the log data.
 
+### Input file ###
+
+The name of the input logfile to parse. This argument must be given.
+
+### Output file ###
+
+An output file name for the report generated by LORG can be given as the very last argument. It should have a file extension, corresponding to the output file format (e.g. html). If no output file name is given, a file named `report_date.format` will be written in the current working directory.
 
 ### FAQ
 
