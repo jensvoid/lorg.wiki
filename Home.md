@@ -25,7 +25,7 @@ The input logfile format can be defined with the parameter `-i`. Currently suppo
 * `logio`: comined + mod_logio bytes-sent/recv (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\ %I %O"`)
 * `cookie`: combined + contents of cookie (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" \"%{Cookie}i\"`)
 
-Additional, custom formats can be easily defined in Apache [mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html) syntax in ($allowed_input_types)[https://github.com/jensvoid/lorg/blob/master/lorg#L31].
+Additional, custom formats can be easily defined in Apache [http://httpd.apache.org/docs/current/mod/mod_log_config.html](mod_log_config) syntax in ($allowed_input_types)[https://github.com/jensvoid/lorg/blob/master/lorg#L31].
 If no input logfile format is given, LORG will try to 'guess' the format by matching against corresponding regular expressions.
 
 ### Output formats
@@ -34,7 +34,7 @@ If no input logfile format is given, LORG will try to 'guess' the format by matc
 
 The output format for reports can be defined with the parameter `-o`. Currently supported formats are shown below:
 
-* `html`: HTML-file, report is realized as HTML table (with additional information, if (summerization)[#summerization] is enabled)
+* `html`: HTML-file, report is realized as HTML table (with additional information, if [#summerization](summerization) is enabled)
 * `json`: JSON-file, can be read by the SIMILE exhibit widget, if saved as `simile/exhibit/*/results.xml` (see simile/README.TXT)
 * `xml`: XML-file, can be read by the SIMILE timeline widget, if saved as `simile/timeline/results.xml` (see simile/README.TXT)
 * `csv`: CSV file, sparated by `;` with `"` as text delimiter; can be process by spreadsheet programm like Gnumeric or LibreOffice Calc 
