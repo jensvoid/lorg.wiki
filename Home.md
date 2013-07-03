@@ -102,8 +102,8 @@ The attack detection mode can be set with the `-d` parameter. Currently implemen
 
 Given a request like `/path?argname=value` LORG by default only scans values (e.g. **/include.php?file=**`../../etc/passwd`) of URL query strings, as they usually contain attacks. This is due to performance reasons and limiting the number of false positives. However, additional attack vectors can be defined with the `-a` parameter. Currently supported vectors are shown below:
 
-* `path`: URL query path (e.g. `/scripts/..%c1%9c../winnt/system32/cmd.exe`**?/c+dir**)
-* `argnames`: URL query string field (e.g. `user`**=0&**`+union+all+select+1,@@VERSION--+`**=1**)
+* `path`: URL query path (e.g. `/scripts/..%c1%9c../winnt/system32/cmd.exe`?/c+dir)
+* `argnames`: URL query string field (e.g. `user`=0&`+union+all+select+1,@@VERSION--+`=1)
 * `cookie`: content of cookies, if available (e.g. `template=<script>alert(1);</script>`)
 * `agent`: user agent string, if available (e.g. `Mozilla/5.0 (<?php system("id"); ?>)`)
 * `all`: check all
