@@ -94,9 +94,7 @@ use case: use only if we have a really good DNS blackhole list already running
 
 ### Attack vectors ###
 
-```-a additional attack vectors: path argnames cookie agent all```
-
-Given a request like `/path?arg=value#fragment` LORG by default only scans values of URL query strings, as they usually contain the attacks. This is due to performance reasons and limiting the number of false positives. However, additional attack vectors can be defined with the `-a` parameter. Currently supported vectors are shown below:
+Given a request like `/path?argname=value` LORG by default only scans values of URL query strings, as they usually contain attacks. This is due to performance reasons and limiting the number of false positives. However, additional attack vectors can be defined with the `-a` parameter. Currently supported vectors are shown below:
 
 * `path`: URL query path (`/a.php*?b=c`)
 * `argnames`: URL query string field ()
@@ -104,25 +102,14 @@ Given a request like `/path?arg=value#fragment` LORG by default only scans value
 * `agent`: user agent string, if available
 * `all`: check all
 
-fragment identifier
-
 ### Client identfiers ###
 
-```-c allowed client identfiers: host  user logname all```
+In many cases, we do not have to deal with a single attack, but with a whole series of incidents stemming from the same origin. The adequate feature to identify clients can be chosen with the `-c` parameter. Currently supported identifiers are shown below:
 
-In many cases, we do not deal with a single attack, but with a whole series of incidents stemming from the same origin. The adequate feature to identify clients can be chosen with the `-c` parameter. Currently supported identifiers are shown below:
-
-* `host`Remote-Host This field contains the IP address or hostname of the network sub-
-scribers initially sending the request. Using Remote-Host entries as client identi-
-fiers has proven to be a good choice in most scenarios. Problems arise if several clients
-access a website over the same proxy or if NAT is used. In such cases we cannot dis-
-tinguish visitors depending on their IP address/hostname alone.
-
+* `host`: This is the *Remote-Host* field found in Apache logfiles. It contains the IP address or hostname of the network subscribers initially sending the request. Using *host* as client identifiers has proven to be a good choice in most scenarios. Problems arise if several clients access a website over the same proxy or if NAT is used. In such cases we cannot distinguish visitors depending on their IP address/hostname alone.
 * `logname`: This is the *Remote-Logname* field found in Apache logfiles. It contains the result of identification protocol (ident) queries as defined in [Joh93], which is the name of the user who ran the corresponding TCP connection. Since ident is rarely used on the today’s Internet, and as the ident response can be arbitrarily set by the remote system, using *logname* as client identifier is not advised.
 * `user`: This is the *Remote-User* field found in Apache logfiles. It contains the user-name after successful HTTP authentication as defined in section 11 of [BLFF96]. Unfortunately, modern web applications bring their own various mechanisms of authentication instead of applying HTTP-authentication. Using *user* as client identifier is therefore not advised, unless the web server requires HTTP authentication.
-* `session`: Session IDs embedded in cookies or `GET`/`POST` queries are the typical identification attribute used by web applications. A token is assigned to every client, and from that moment on contained within all its requests. Since the allocation of session IDs is done by web applications, the web server itself has no knowledge of their use and hence cannot assign them a separate field in the log file. LORG tries to retrieve session ID tokens from logged requests and – if present – cookie information. Depending on the web application and on the server-side scripting language in use, the name of the label of a session ID might differ.
-
-In our approach, we define the following common (case-insensitive) keywords to search for: `SID`, `SESSID`, `PHPSESSID`, `JSESSIONID` and `ASP.NET_SessionId`. Even though session IDs can be set arbitrarily by the client, they are unique in the sense that it should not be possible for an attacker to guess the session IDs of other users and therefore hijack their sessions.
+* `session`: Session IDs embedded in cookies or `GET`/`POST` queries are the typical identification attribute used by web applications. LORG tries to retrieve session ID tokens from logged requests and – if present – cookie information. Depending on the web application and on the server-side scripting language in use, the token to identify a session ID might differ. The following common (case-insensitive) keywords to search for are defined in [$session_identifiers](https://github.com/jensvoid/lorg/blob/master/lorg#L66) and can be adopted to your needs: `SID`, `SESSID`, `PHPSESSID`, `JSESSIONID` and `ASP.NET_SessionId`.
 
 If no client identfier is given, `host` will be used as default.
 
@@ -152,26 +139,16 @@ If no client identfier is given, `host` will be used as default.
 
 ### DNSBL lookups ###
 
-warum nicht tor-api statt dnsbl (weil KISS und server 90% statisch, erstmal low-priority)
+An attacker might try to hide his identity behind open proxies, botnets or other kinds of middleman nodes. Noticing this kind of obfuscation is important – for instance if legal action is taken into consideration. It should, however, be avoided to mistakenly blame the operator of an anonymizing service. The concept of providing Real-time Blackhole List (RBL) was invented by militant anti-spam activist Paul Vixie back in 1997 and later combined with the Domain Name System by Eric Ziegast. DNS-based blackhole lists (DNSBL) as documented in [Lev10] offer a way to detect whether an IP address has already been ‘conspicuous’ in the past, e.g. as a source of spam. The concept is simple: A DNS request for the questionable IP address is made to a DNSBL provider – if it resolves (A-record), the address is blacklisted there. Although DNSBL was originally introduced to identify e-mail spammers, there are blackhole lists for various purposes nowadays. For example, one can ask the list `tor.dnsbl.sectoor.de` whether a client is routed through a node of the Tor anonymizing network . Similar lists exist for open proxies (HTTP, SOCKS, etc.) or remote-controlled, trojan horse infected computers (so-called ‘zombies’ often acting as part of a botnet). 
 
-DNSBL lookups of host considered as malicious can be enabled with the `-g` parameter. An attacker might try to hide his identity behind open proxies, botnets or other kinds of middleman nodes. Noticing this kind of obfuscation is important – for instance if legal action is taken into consideration. It should, however, be avoided to mistakenly blame the operator of an anonymizing service.
+DNSBL lookups of host considered as malicious can be enabled and a type of DNS blackhole list chosen with the `-b` parameter. Currently supported lists are shown below:
 
-The concept of providing Real-time Blackhole List (RBL) was invented by militant anti-spam activist Paul Vixie back in 1997 and later combined with the Domain Name System by Eric Ziegast. DNS-based blackhole lists (DNSBL) as documented in [Lev10] offer a way to detect whether an IP address has already been ‘conspicuous’ in the past, e.g. as a source of spam. The concept is simple: A DNS request for the questionable IP address is made to a DNSBL provider – if it resolves (A-record), the address is blacklisted there. Unfortunately, this method has its flaws: neither is any DNSBL service in existence which hosts a complete list of ‘offending’ IP addresses, nor does a listed address definitely fall within the scope of this offense. The effectiveness of DNSBLs in terms of accuracy is discussed in [JS04] and [RFD06]. They conclude that there is a wide variation in coverage and false positive rate of each blacklist.
-
-Although DNSBL was originally introduced to identify e-mail spammers, there are blackhole lists for various purposes nowadays. For example, one can ask the list tor.dnsbl.sectoor.de whether a client is routed through a node of the Tor anonymizing network4 . Similar lists exist for open proxies (HTTP, SOCKS, etc.) or remote-controlled, trojan horse infected computers (so-called ‘zombies’ often acting as part of a botnet). For forensics, it may also be interesting to see if an attack comes from a dial-up line, as commonly used by private individuals. Table 2.1 gives an overview of used DNSBL types and servers.
-
-* `tor``: 'tor.dnsbl.sectoor.de'),
-* `proxy`: 'dnsbl.proxybl.org', 'http.dnsbl.sorbs.net', 'socks.dnsbl.sorbs.net'),
-* `zombie`: 'xbl.spamhaus.org', 'zombie.dnsbl.sorbs.net'),
-* `spam`: b.barracudacentral.org', 'spam.dnsbl.sorbs.net', 'sbl.spamhaus.org'), # 'sbl.nszones.com': slow!
-* `dialup`: dyn.nszones.com'), # slow!
-* `all`: check all
-
-Table 2.1.: DNS blackhole list types and servers
-
-In our implementation, the type of DNSBL can be chosen by setting the parameter -b.
-To speed up requests, we make use of a local cache for both DNS and DNSBL lookups.
-A trivial DNSBL-based method for outlier detection is described in Section 3.4.
+* `tor``: *tor.dnsbl.sectoor.de*
+* `proxy`: *dnsbl.proxybl.org*, *http.dnsbl.sorbs.net*, *socks.dnsbl.sorbs.net*
+* `zombie`: *xbl.spamhaus.org*, *zombie.dnsbl.sorbs.net*,
+* `spam`: *b.barracudacentral.org*, *spam.dnsbl.sorbs.net*, *sbl.spamhaus.org*
+* `dialup`: *dyn.nszones.com*
+* `all`: check all types of blacklists
 
 ### Geotargeting ###
 
@@ -189,7 +166,7 @@ The name of the input logfile to parse. This argument MUST be given.
 
 An output file name for the report generated by LORG can be given as the very last argument. It SHOULD have a file extension corresponding to the output file format (e.g. `html`). If no output file name is given, a file named `report_date.format` will be written within the current working directory.
 
-### FAQ
+## FAQ
 
 **Q:** _What does LORG stand for?_  
 **A:** Emm... 'Logfile Outlier Recognition and Gathering'. Also it is an old Irish word ([ˈl̪ˠɔɾˠə]) for trace, track, trail.
@@ -204,7 +181,7 @@ An output file name for the report generated by LORG can be given as the very la
 **A:** At the beginning it seemed a good idea, because PHPIDS could be easily integrated. Then things got bigger than expected...
 
 **Q:** _What logfile formats are supported?_  
-**A:** Out of the box, common, combined (Apache, nginx) and some other formats are supported. All [mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html)-compatible formats like `'custom' => '%h %l %u %t \"%r\" %>s %b %{X-Forwarded-For}'` will do, if defined in `$allowed_input_types` in the code.
+**A:** Out of the box, common, combined (Apache, nginx) and some other formats are supported. All [mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html)-compatible formats like `'custom' => '%h %l %u %t \"%r\" %>s %b %{X-Forwarded-For}'` will do, if defined in [$allowed_input_types](https://github.com/jensvoid/lorg/blob/master/lorg#L31) in the code.
 
 **Q:** _What about W3C-extended (IIS) log file formats?_  
 **A:** Convert, using e.g. [rconvlog](http://rebex.net/rconvlog/)
@@ -228,7 +205,7 @@ An output file name for the report generated by LORG can be given as the very la
 **A:** Yes. Use `-t 0`.
 
 **Q:** _How fast is LORG?_  
-**A:** LORG's performance is primarily dependend on the selected detect mode (`-d`). While the 'chars' mode performs acceptable (about 50.000 loglines per minute), advanced learning algorithms like 'mcshmm' will take much longer (while beeing more accurate). To speed up processing, try to set `$only_check_webapps = true` in the code and do not use any additional attack vectors (`-a`) or DNS/DNSBL (`-h`, `-b`) lookups, as they can be performance killers.
+**A:** LORG's performance is primarily dependend on the selected detect mode (`-d`). While the 'chars' mode performs acceptable (about 50.000 loglines per minute), advanced learning algorithms like 'mcshmm' will take much longer (while beeing more accurate). To speed up processing, try to set [$only_check_webapps](https://github.com/jensvoid/lorg/blob/master/lorg#L81) `= true` and do not use any additional attack vectors (`-a`) or DNS/DNSBL (`-h`, `-b`) lookups, as they can be performance killers.
 
 **Q:** _How much memory does LORG require?_  
 **A:** LORG was written with low memory in mind. Depending on the selected detection modes it might still require up to the size of the processed logfile in the worst case. If summarization is disabled (`-n`), LORG should not require more than 4MB of memory as all loglines are parsed, analyzed and directly written to the output file without caching.
@@ -236,9 +213,9 @@ An output file name for the report generated by LORG can be given as the very la
 **Q:** _Will it work on Windows?_  
 **A:** No.
 
-### KNOWN ISSUES
+## Known Issues
 
 * To make the PHPIDS detection mode work, a symlink `IDS -> .` needs to be created in the `phpids/` folder
 * Geotargeting is incompatible with the `php5-geoip` Debian/Ubuntu package
-* When showing the results within an SIMILE Exhibit map, your web browser might hang if several thousand or more results are to be displayed
+* When showing the results within an [SIMILE Widget](https://github.com/jensvoid/lorg/blob/master/simile/README.md) (worldmap or timeline), your web browser might hang if several thousand or more results are to be displayed
 * And many, many more...
