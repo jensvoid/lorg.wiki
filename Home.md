@@ -72,25 +72,25 @@ The attack detection mode can be set with the `-o` parameter. Currently supporte
 
 Currently, the following detection modes are implemented:
 
-#### CHARS ####
-
-use case:
-
 #### PHPIDS ####
 
-use case:
+use case: always (signatures/regex is a robust approach :D)
+
+#### CHARS ####
+
+use case: some amount of (non-poisoned) trainig data available and low character distribution variance in the legitimate dataset
 
 #### MCSHMM ####
 
-use case:
+use case: high quantities of (non-poisoned) training data available
 
 #### GEOIP ####
 
-use case:
+use case: use only if legitimate access is restricted to certain geographical areas/hotspots
 
 #### DNSBL ####
 
-use case:
+use case: use only if we have a really good DNS blackhole list already running
 
 ### Attack vectors ###
 
