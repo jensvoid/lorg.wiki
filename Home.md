@@ -19,6 +19,7 @@ Since this will probably not meet your requirements, LORG is highly customizable
 
 ### Overview
 
+```
 Usage: lorg [-i input_type] [-o output_type] [-d detect_mode]
             [-a add_vector] [-c client_ident] [-b dnsbl_type]
             [-q quantification] [-t threshold] [-v verbosity]
@@ -38,6 +39,7 @@ Usage: lorg [-i input_type] [-o output_type] [-d detect_mode]
  -h try to convert numerical addresses into hostnames
  -g enable geotargeting (separate files are needed!)
  -p perform a naive tamper detection test on logfile
+```
 
 ### Input formats
 
