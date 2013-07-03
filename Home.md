@@ -66,13 +66,13 @@ If no output format is given, `html` will be used as default.
 
 ### Detect modes ###
 
-The attack detection mode can be set with the `-o` parameter. Currently implemented modes are shown below:
+The attack detection mode can be set with the `-d` parameter. Currently implemented modes are shown below:
 
 #### PHPIDS ####
 
 **Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 
-*use case:* always a good choice since signatures/regex are a very robust approach :D
+*use case:* always a good choice since signatures/regex are a very robust approach...
 
 #### CHARS ####
 
@@ -102,10 +102,10 @@ The attack detection mode can be set with the `-o` parameter. Currently implemen
 
 Given a request like `/path?argname=value` LORG by default only scans values of URL query strings, as they usually contain attacks. This is due to performance reasons and limiting the number of false positives. However, additional attack vectors can be defined with the `-a` parameter. Currently supported vectors are shown below:
 
-* `path`: URL query path (`/a.php*?b=c`)
-* `argnames`: URL query string field ()
-* `cookie`: content of cookies, if available
-* `agent`: user agent string, if available
+* `path`: URL query path (e.g. `/cgi-bin/count.cgi`)
+* `argnames`: URL query string field (e.g. `user`=foobar)
+* `cookie`: content of cookies, if available (e.g. `sid=edb0e8665db4e9042fe0176a89aade16`)
+* `agent`: user agent string, if available (e.g. `Mozilla/5.0 (<?php system("id"); ?>)`)
 * `all`: check all
 
 ### Client identfiers ###
