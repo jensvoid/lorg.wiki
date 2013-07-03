@@ -1,4 +1,4 @@
-# /// heavily under construction ///
+# /// under construction ///
 
 ## Requirements
 
@@ -70,32 +70,27 @@ The attack detection mode can be set with the `-o` parameter. Currently implemen
 
 #### PHPIDS ####
 
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
-
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 use case: always (signatures/regex is a robust approach :D)
 
 #### CHARS ####
 
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
-
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 use case: some amount of (non-poisoned) trainig data available and low character distribution variance in the legitimate dataset
 
 #### MCSHMM ####
 
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
-
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 use case: high quantities of (non-poisoned) training data available
 
 #### GEOIP ####
 
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
-
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 use case: use only if legitimate access is restricted to certain geographical areas/hotspots
 
 #### DNSBL ####
 
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
-
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 use case: use only if we have a really good DNS blackhole list already running
 
 ### Attack vectors ###
@@ -122,38 +117,32 @@ If no client identfier is given, `host` will be used as default.
 ### Attack quantification ###
 
 ```-q allowed quantification types: status bytes replay all```
-
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 
 ### Threshold ###
 
 ```-t threshold level as value from 0 to n (default: 10)```
-
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 
 ### Verbosity level ###
 
 ```-v verbosity level as value from 0 to 3 (default: 1)```
-
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 
 ### Summerization ###
 
 ```-n do not summarize results, output single incidents```
-
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 
 ### URL-decoding ###
 
 ```-u urldecode encoded requests (affects reports only)```
-
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 
 ### DNS lookups ###
 
 ```-h try to convert numerical addresses into hostnames```
-
-Documentation missing, please [refer to this PDF](https://github.com/jensvoid/lorg/tree/master/papers/2012-web-application-forensics.pdf) for the moment.
+**Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 
 ### DNSBL lookups ###
 
