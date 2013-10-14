@@ -131,6 +131,8 @@ If no client identfier is given, `host` will be used as default.
 
 **Documentation missing**, please [refer to this PDF](http://homepage.ruhr-uni-bochum.de/jens.mueller-2/publications/2012-web-application-forensics.pdf) for the moment.
 
+(Note: the threshold value set here is also the result in DNSBL detection mode)
+
 ### Verbosity level ###
 
 ```-v verbosity level as value from 0 to 3 (default: 1)```
