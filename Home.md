@@ -1,8 +1,12 @@
-# /// under construction (seriously ;)) ///
+# /// under construction ///
 
 ## Requirements
 
-LORG requires a recent PHP installation (5.3 or greater) within an [UNIX-like](https://en.wikipedia.org/wiki/Unix-like) environment (Linux, xBSD).
+LORG requires a recent PHP installation (5.3 or greater) within an [UNIX-like](https://en.wikipedia.org/wiki/Unix-like) environment.
+On Debian and its derivates (Ubuntu, Kali), simply do
+```
+# apt-get install php5-cli
+```
 
 ## Getting started
 
