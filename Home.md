@@ -5,8 +5,14 @@
 LORG requires a recent PHP installation (5.3 or greater) within an [UNIX-like](https://en.wikipedia.org/wiki/Unix-like) environment (Linux, xBSD). On Debian and its derivates (Ubuntu, Kali), you can simply install the CLI version like this:
 ```
 $ sudo apt-get install php5-cli
-$ git clone https://github.com/jensvoid/lorg
 ```
+
+## Installation
+
+The easiest way to install LORG is to clone the repository
+
+    git clone https://github.com/jensvoid/lorg
+
 
 ## Getting started
 
