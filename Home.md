@@ -73,7 +73,7 @@ Additional, custom formats can be easily defined in Apache [mod_log_config](http
 
 ### Output formats
 
-The output format for reports can be set with the `-o` parameter. Currently supported formats are shown below:
+The output format for reports can be set with the `-o` parameter. Currently supported formats are:
 
 * `html`: HTML-file, report is realized as HTML table (with graphics and fancy additional information, if [summerization](#summerization) is enabled)
 * `json`: JSON-file, can be read by the SIMILE exhibit widget, if saved as `simile/exhibit/*/results.xml` (see [simile/README](https://github.com/jensvoid/lorg/blob/master/simile/README))
@@ -84,7 +84,7 @@ If no output format is given, `html` will be used as default.
 
 ### Detect modes ###
 
-The attack detection mode can be set with the `-d` parameter. Currently implemented modes are shown below:
+The attack detection mode can be set with the `-d` parameter. Currently implemented modes are:
 
 #### PHPIDS ####
 
@@ -118,7 +118,7 @@ The attack detection mode can be set with the `-d` parameter. Currently implemen
 
 ### Attack vectors ###
 
-Given a request like `/path?argname=value` LORG by default only scans values (e.g. **/include.php?file=**`../../etc/passwd`) of URL query strings, as they usually contain attacks. This is due to performance reasons and limiting the number of false positives. However, additional attack vectors can be defined with the `-a` parameter. Currently supported vectors are shown below:
+Given a request like `/path?argname=value` LORG by default only scans values (e.g. **/include.php?file=**`../../etc/passwd`) of URL query strings, as they usually contain attacks. This is due to performance reasons and limiting the number of false positives. However, additional attack vectors can be defined with the `-a` parameter. Currently supported vectors are:
 
 * `path`: URL query path (e.g. `/scripts/..%c1%9c../winnt/system32/cmd.exe`?/c+dir)
 * `argnames`: URL query string field (e.g. `user`=0&`+union+all+select+1,@@VERSION--+`=1)
@@ -128,7 +128,7 @@ Given a request like `/path?argname=value` LORG by default only scans values (e.
 
 ### Client identfiers ###
 
-In many cases, we do not have to deal with a single attack, but with a whole series of incidents stemming from the same origin. The adequate feature to identify clients can be chosen with the `-c` parameter. Currently supported identifiers are shown below:
+In many cases, we do not have to deal with a single attack, but with a whole series of incidents stemming from the same origin. The adequate feature to identify clients can be chosen with the `-c` parameter. Currently supported identifiers are:
 
 * `host`: This is the *Remote-Host* field found in Apache logfiles. It contains the IP address or hostname of the network subscribers initially sending the request. Using *host* as client identifiers has proven to be a good choice in most scenarios. Problems arise if several clients access a website over the same proxy or if NAT is used. In such cases we cannot distinguish visitors depending on their IP address/hostname alone.
 * `logname`: This is the *Remote-Logname* field found in Apache logfiles. It contains the result of identification protocol (ident) queries as defined in [Joh93], which is the name of the user who ran the corresponding TCP connection. Since ident is rarely used on the today’s Internet, and as the ident response can be arbitrarily set by the remote system, using *logname* as client identifier is not advised.
@@ -179,7 +179,7 @@ If no client identfier is given, `host` will be used as default.
 
 An attacker might try to hide his identity behind open proxies, botnets or other kinds of middleman nodes. Noticing this kind of obfuscation is important – for instance if legal action is taken into consideration. It should, however, be avoided to mistakenly blame the operator of an anonymizing service. The concept of providing Real-time Blackhole List (RBL) was invented by militant anti-spam activist Paul Vixie back in 1997 and later combined with the Domain Name System by Eric Ziegast. DNS-based blackhole lists (DNSBL) as documented in [Lev10] offer a way to detect whether an IP address has already been ‘conspicuous’ in the past, e.g. as a source of spam. The concept is simple: A DNS request for the questionable IP address is made to a DNSBL provider – if it resolves (A-record), the address is blacklisted there. Although DNSBL was originally introduced to identify e-mail spammers, there are blackhole lists for various purposes nowadays. For example, one can ask the list `tor.dnsbl.sectoor.de` whether a client is routed through a node of the Tor anonymizing network . Similar lists exist for open proxies (HTTP, SOCKS, etc.) or remote-controlled, trojan horse infected computers (so-called ‘zombies’ often acting as part of a botnet). 
 
-DNSBL lookups of host considered as malicious can be enabled and a type of DNS blackhole list chosen with the `-b` parameter. Currently supported lists are shown below:
+DNSBL lookups of host considered as malicious can be enabled and a type of DNS blackhole list chosen with the `-b` parameter. Currently supported lists are:
 
 * `tor``: *tor.dnsbl.sectoor.de*
 * `proxy`: *dnsbl.proxybl.org*, *http.dnsbl.sorbs.net*, *socks.dnsbl.sorbs.net*
