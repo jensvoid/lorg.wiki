@@ -49,13 +49,25 @@ Usage: lorg [-i input_type] [-o output_type] [-d detect_mode]
 The input logfile format can be set with the `-i` parameter. Currently supported formats are:
 
 * `common`:  NCSA Common Log Format (CLF)
-`
-%h %l %u %t \"%r\" %>s %b
-`
-* `combined`: common + referer + user agent (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
-* `vhost`: combined + canonical server name (`%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
-* `logio`: comined + mod_logio bytes-sent/recv (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\ %I %O"`)
-* `cookie`: combined + contents of cookie (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" \"%{Cookie}i\"`)
+```
+   %h %l %u %t \"%r\" %>s %b
+```
+* `combined`: common + referer + user agent
+```
+%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"
+```
+* `vhost`: combined + canonical server name
+```
+%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"
+```
+* `logio`: comined + mod_logio bytes-sent/recv 
+```
+%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\ %I %O"
+```
+* `cookie`: combined + contents of cookie
+```
+%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" \"%{Cookie}i\"
+```
 
 Additional, custom formats can be easily defined in Apache [mod_log_config](http://httpd.apache.org/docs/current/mod/mod_log_config.html)-style syntax in [$allowed_input_types](https://github.com/jensvoid/lorg/blob/master/lorg#L31). If no input logfile format is given, LORG will try to 'guess' the format by matching against corresponding regular expressions.
 
