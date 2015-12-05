@@ -3,7 +3,9 @@
 ## Requirements
 
 LORG requires a recent PHP installation (5.3 or greater) within an [UNIX-like](https://en.wikipedia.org/wiki/Unix-like) environment (Linux, xBSD). On Debian and its derivates (Ubuntu, Kali), you can simply install the CLI version like this:
-`# apt-get install php5-cli`
+```
+# apt-get install php5-cli
+```
 
 ## Getting started
 
@@ -44,9 +46,10 @@ Usage: lorg [-i input_type] [-o output_type] [-d detect_mode]
 
 ### Input formats
 
-The input logfile format can be set with the `-i` parameter. Currently supported formats are shown below:
+The input logfile format can be set with the `-i` parameter. Currently supported formats are:
 
-* `common`:  NCSA Common Log Format (CLF) ```%h %l %u %t \"%r\" %>s %b```
+* `common`:  NCSA Common Log Format (CLF)
+```%h %l %u %t \"%r\" %>s %b```
 * `combined`: common + referer + user agent (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
 * `vhost`: combined + canonical server name (`%v %h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"`)
 * `logio`: comined + mod_logio bytes-sent/recv (`%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\ %I %O"`)
