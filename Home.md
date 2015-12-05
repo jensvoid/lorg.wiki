@@ -9,7 +9,7 @@ $ sudo apt-get install php5-cli
 
 ## Installation
 
-The easiest way to install LORG is to clone the repository
+The easiest way to install LORG is to clone the GitHub repository:
 
     git clone https://github.com/jensvoid/lorg
 
