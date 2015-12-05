@@ -3,9 +3,8 @@
 ## Requirements
 
 LORG requires a recent PHP installation (5.3 or greater) within an [UNIX-like](https://en.wikipedia.org/wiki/Unix-like) environment (Linux, xBSD). On Debian and its derivates (Ubuntu, Kali), you can simply install the CLI version like this:
-```
-$ sudo apt-get install php5-cli
-```
+
+    $ sudo apt-get install php5-cli
 
 ## Installation
 
@@ -17,13 +16,12 @@ The easiest way to install LORG is to clone the GitHub repository:
 ## Getting started
 
 For the most simple usage, and logfile format auto-detection try:
-```
-./lorg /path/to/access_log
-```
+
+    $ ./lorg /path/to/access_log
+
 Since this will probably not meet your requirements, LORG is highly customizable. A robust default usage with PHPIDS-based attack detection, attack quantificationn based on 'bytes-sent' outliers, DNSBL and hostname lookups, geotargeting and url-decoding might be somthing like:
-```
-./lorg -d phpids -b all -q bytes -u -g -h /path/to/access_log
-```
+
+    $ ./lorg -d phpids -b all -q bytes -u -g -h /path/to/access_log
 
 ## Program Usage
 
